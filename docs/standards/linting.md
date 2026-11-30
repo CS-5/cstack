@@ -24,7 +24,7 @@ Also typecheck config and tooling files (`tsconfig.tools.json`), including vendo
 | --- | --- | --- |
 | Base preset | `@cloudflare/oxlint-config` | Builds on `@nkzw/oxlint-config` ("Error, Never Warn"), strict TS boundaries, promise safety, and 12 adopted `anti-slop` rules (`quality/*`) |
 | Honest code & tests | `@interfere/landmines` | Bans test doubles (`no-test-doubles`), silent catches, fixed sleeps, flake masking, misplaced tests, and enforces readable statement spacing |
-| Vendored gap rules | `tools/oxlint/anti-slop/` | Only the 4 `dmmulroy/anti-slop` rules not carried by Cloudflare or Landmines: `no-runtime-typeof`, `no-shape-in-symbol-names`, `no-unknown-parameters`, `require-safety-comment-for-type-assertion` |
+| Vendored gap rules | `tools/oxlint/anti-slop/` | Only the `dmmulroy/anti-slop` rules not carried by Cloudflare or Landmines: `no-runtime-typeof`, `no-shape-in-symbol-names`, `no-unknown-parameters`, `require-safety-comment-for-type-assertion` |
 | Framework plugins (as needed) | `eslint-plugin-react-you-might-not-need-an-effect`, `@tanstack/eslint-plugin-query`, `@tanstack/eslint-plugin-router`, `@shadcn/lint` | Loaded only in archetypes that use React, TanStack, or a tokenized design system |
 | Architectural boundaries | `no-restricted-imports` overrides | Enforces module boundaries (e.g., client never imports worker/DB; routes and MCP tools never import Drizzle/DB directly; no manual React `useMemo`/`useCallback`/`memo`) |
 

@@ -15,7 +15,7 @@ Read the current state of `cstack` first (`docs/standards/`, `configs/`, and `co
    - Compare `configs/typescript/anti-slop/UPSTREAM.md`'s recorded commit SHA against `dmmulroy/anti-slop`'s latest default branch.
    - Check `@cloudflare/oxlint-config`, `@nkzw/oxlint-config`, and `@interfere/landmines` for:
      - New rules worth adopting.
-     - Any of our 4 vendored `anti-slop` gap rules that upstream has absorbed (if absorbed, propose deleting the vendored duplicate).
+     - Any of our vendored `anti-slop` gap rules that upstream has absorbed (if absorbed, propose deleting the vendored duplicate).
      - Breaking config/API changes in `oxlint` or `oxfmt`.
 
 2. **Native Compilers & Astro Carve-Out**
