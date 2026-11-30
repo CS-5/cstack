@@ -17,9 +17,9 @@ Identify the repo's archetype (`web-spa`, `web-static`, `ts-service`, `go-app`, 
 
 1. **Tooling & Supply Chain (`docs/standards/tooling.md`)**
    - `mise.toml` + committed `mise.lock`, `minimum_release_age = "7d"`, `idiomatic_version_file_enable_tools = []`.
-   - Standard task contract (`check`, `fix`, `fmt`, `lint`, `typecheck`, `test`, `dev`, `build`, `hooks:install`).
+   - Standard task contract (`check` over changed files, `check:all`, `fix`, `fix:all`, `verify`, `fmt`, `lint`, `typecheck`, `test`, `dev`, `build`, `hooks:install`).
    - Package manager 7-day age gate (`bunfig.toml` or `pnpm-workspace.yaml`) with no unapproved exemptions.
-   - `hk.pkl` exists with `fail_fast = false` and explicit `effect` fields on custom steps.
+   - `hk.pkl` exists with `fail_fast = false` and explicit `effect` fields on custom steps, and its pre-commit hook checks without rewriting files.
 
 2. **Linting, Formatting & Type Safety (`docs/standards/linting.md`)**
    - TypeScript: strict `tsconfig.base.json` flags intact; `tsrs` (or documented Astro TS 6 carve-out); hybrid Oxlint (`@cloudflare/oxlint-config` + `@interfere/landmines` + vendored `anti-slop` gap rules with `UPSTREAM.md`); `--deny-warnings --report-unused-disable-directives`; `@oxlint/plugins` version matches `oxlint`.
@@ -38,7 +38,7 @@ Identify the repo's archetype (`web-spa`, `web-static`, `ts-service`, `go-app`, 
 
 5. **Agent Ergonomics (`docs/standards/agents.md`, `docs/standards/skills.md`)**
    - Single-source `AGENTS.md` with `CLAUDE.md` containing only `@AGENTS.md` (no duplicate instructions).
-   - `.claude/settings.json` (`Stop` hook + safety `deny` rules for deploy/push/remote migrations) and `.codex/hooks.json`.
+   - `.claude/settings.json` (`Stop` hook; deny rules and guard hooks are the owner's choice, so note them without expecting them) and `.codex/hooks.json`.
    - If the repo uses `apm.yml`, confirm `apm.lock.yaml` is committed and archetype-recommended skills from `docs/standards/skills.md` are considered.
 
 ## Output Format

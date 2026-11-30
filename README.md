@@ -10,7 +10,7 @@ Rather than maintaining boilerplate templates that quickly rot, `cstack` documen
 ## Architecture (3 Layers)
 
 1. **Specs & Decisions (`docs/`):** Modular documents recording *what* is chosen, *why*, *how it is enforced*, and *when to break the rule*. Agents load only the standards and archetype that apply.
-2. **Canonical Config Primitives (`configs/`):** Ready-to-copy executable truth (`oxlint.config.ts`, `tsconfig.base.json`, `.golangci.yml`, `mise.base.toml`, `hk.base.pkl`, agent hook templates, and vendored `anti-slop` gap rules).
+2. **Canonical Config Primitives (`configs/`):** Ready-to-copy executable truth (`oxlint.config.ts`, `tsconfig.base.json`, `.golangci.yml`, `mise.base.toml`, `hk.base.pkl`, agent hook templates, vendored `anti-slop` gap rules, a git workflow config, CI and Dependabot templates, and agent bootstrap scripts).
 3. **Cross-Agent Skills (`skills/`):** Standard `SKILL.md` workflows usable across Antigravity, Claude Code, and Codex with no custom CLI or npm package.
 
 ## Quick Index
@@ -35,6 +35,13 @@ Rather than maintaining boilerplate templates that quickly rot, `cstack` documen
 - [skills/cstack-audit/SKILL.md](skills/cstack-audit/SKILL.md): Audit an existing repo for drift and low-signal tests.
 - [skills/cstack-refresh/SKILL.md](skills/cstack-refresh/SKILL.md): Check upstream tooling/rules and propose updates to `cstack`.
 - [skills/cstack-retro/SKILL.md](skills/cstack-retro/SKILL.md): Harvest real-world lessons from a project back into `cstack`.
+- [skills/ship/SKILL.md](skills/ship/SKILL.md): Simplify, verify, commit, rebase, push, and open the PR for the current branch.
+- [skills/address-review/SKILL.md](skills/address-review/SKILL.md): Triage, fix, reply to, and resolve PR review threads.
+- [skills/test-audit/SKILL.md](skills/test-audit/SKILL.md): Authoring gate and audit workflow for the Testing Charter.
+- [skills/deslop/SKILL.md](skills/deslop/SKILL.md): Strip AI slop from the branch's diff against the base branch.
+- [skills/land-cleanup/SKILL.md](skills/land-cleanup/SKILL.md): Remove merged branches and clean worktrees after landing.
+- [skills/review-checkout/SKILL.md](skills/review-checkout/SKILL.md): Move an agent's branch into the main checkout for review.
+- [skills/fix-ci/SKILL.md](skills/fix-ci/SKILL.md): Diagnose and fix failing CI on a PR or branch.
 
 ## Installing Skills
 

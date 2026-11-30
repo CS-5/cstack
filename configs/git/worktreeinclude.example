@@ -1,0 +1,7 @@
+# Allowlist for scripts/worktree-setup.sh: only gitignored files matching a
+# pattern here are copied from the main worktree into a new one. Heavy or
+# regenerable directories (node_modules, dist, caches) stay out; setup
+# reinstalls what a worktree needs. Lines starting with `!` exclude.
+.env
+.env.local
+.claude/settings.local.json

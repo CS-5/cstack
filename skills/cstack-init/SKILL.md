@@ -31,7 +31,7 @@ Resolve the real directory containing this `SKILL.md` file: `../../docs/` and `.
 
 3. **Scaffold From Canonical Configs**
    - Copy and tailor `configs/mise/mise.base.toml` → `mise.toml` (pin concrete tool versions, keep `minimum_release_age = "7d"` and `idiomatic_version_file_enable_tools = []`).
-   - Copy and tailor `configs/mise/hk.base.pkl` → `hk.pkl` (keep `fail_fast = false` and explicit `effect` on custom steps).
+   - Copy and tailor `configs/mise/hk.base.pkl` → `hk.pkl` (keep `fail_fast = false` and explicit `effect` on custom steps; pre-commit only checks). Keep the task contract in `mise.toml`: `check`, `check:all`, `fix`, `fix:all`, and `verify`.
    - For TypeScript (`web-spa` / `ts-service`):
      - Copy `configs/typescript/tsconfig.base.json`, `oxfmt.json` → `.oxfmtrc.json`, `oxlint.config.ts` (trimming UI plugins if `ts-service`), `bunfig.toml` (or `pnpm-workspace.yaml`), and `configs/typescript/anti-slop/` → `tools/oxlint/anti-slop/`.
      - Pin `@oxlint/plugins` to the exact same version as `oxlint`.
@@ -42,9 +42,10 @@ Resolve the real directory containing this `SKILL.md` file: `../../docs/` and `.
      - Tailor `configs/agents/AGENTS.template.md` → `AGENTS.md` and copy `configs/agents/CLAUDE.md` → `CLAUDE.md` (containing only `@AGENTS.md`).
      - Create `CODING_STANDARDS.md` naming each rule's enforcer and summarizing the project's boundaries, comment discipline, and Testing Charter.
      - Copy `configs/agents/claude-settings.json` → `.claude/settings.json` and `configs/agents/codex-hooks.json` → `.codex/hooks.json`.
+     - Offer the optional agent-ready kit: `configs/scripts/` (`agent-setup.sh`, `agent-doctor.sh`, `worktree-setup.sh`), `configs/git/worktreeinclude.example` → `.worktreeinclude`, `configs/git/gitattributes.example` → `.gitattributes`, `configs/github/ci.yml` and `dependabot.yml` → `.github/`.
      - Offer the archetype's recommended community skills from `docs/standards/skills.md`: if accepted, copy the matching starter manifest (`configs/agents/apm.web.yml` or `configs/agents/apm.go.yml` → `apm.yml`) and run `apm install` (or install via `bunx skills add` if the project does not use APM).
 
 4. **Verify Before Finishing**
    - Install dependencies honoring the 7-day release-age gate (never add exceptions without asking the user first).
-   - Run `mise trust && mise install` (if available locally) and `mise run check` so the fresh scaffold passes typecheck, lint, format, and hooks on commit 1.
+   - Run `mise trust && mise install` (if available locally) and `mise run check:all` so the fresh scaffold passes typecheck, lint, format, and hooks on commit 1.
    - Do not write placeholder tests—leave the test suite empty until real high-value logic exists.

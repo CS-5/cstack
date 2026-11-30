@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  # One entry per ecosystem in use (github-actions, npm/bun, gomod, ...).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Matches the 7-day release-age gate used by mise and the package manager.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      # Majors land as individual PRs; minor and patch bundle into one.
+      minor-patch:
+        update-types: ["minor", "patch"]

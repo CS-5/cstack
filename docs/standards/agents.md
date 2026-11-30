@@ -22,13 +22,26 @@ Every harness delegates checks to the same `hk.pkl` through `mise x` (because ag
 - **Claude Code (`.claude/settings.json`):**
   - `Stop` hook runs `mise x -- hk agent stop-hook --target claude-code --timeout 570`.
   - Optional `PostToolUse` (`Edit|Write`) hook on slower stacks (like Astro/ESLint) runs `hk fix` on the edited file.
-  - Explicit `permissions.allow` for read-only and local `mise run` tasks; explicit `permissions.deny` blocking `git push`, `deploy`, `db:migrate:remote`, and live `cf`/`wrangler` commands.
+  - Explicit `permissions.allow` for read-only and local `mise run` tasks. Deny rules and guard hooks (for example against pushes, deploys, or remote migrations) are a personal choice; no default deny list is shipped.
 - **Codex (`.codex/hooks.json`):**
   - `Stop` hook runs `cd "$(git rev-parse --show-toplevel)" && mise x -- hk agent stop-hook --target codex --timeout 570`.
 - **Antigravity & hosts without repo hooks:**
-  - Agents run `mise run fix` and `mise run check` before handing back work.
+  - Agents run `mise run fix` and `mise run verify` before handing back work.
 
 Template files live in [configs/agents/](../../configs/agents/).
+
+## Agent-Ready Repos
+
+Small additions that let an agent start from a fresh checkout and work without colliding with a human:
+
+- **Cloud bootstrap plus doctor.** [`agent-setup.sh`](../../configs/scripts/agent-setup.sh) installs `mise` if missing, then runs `mise trust`, `mise install --locked`, and a frozen dependency install. Run it from a `SessionStart` hook with `--hook`: it does nothing outside cloud sessions (`CLAUDE_CODE_REMOTE=true`) and sends its output to stderr so the hook's stdout stays clean. [`agent-doctor.sh`](../../configs/scripts/agent-doctor.sh) prints a pass/fail readiness report: tools present, mise trusted, dependencies installed, hooks installed.
+- **One agent per worktree.** [`worktree-setup.sh`](../../configs/scripts/worktree-setup.sh) copies the gitignored files allowlisted in `.worktreeinclude` ([example](../../configs/git/worktreeinclude.example)), runs `mise trust` explicitly in the new worktree (trust is per path), and installs dependencies.
+- **Generated files** are marked `linguist-generated=true` ([example](../../configs/git/gitattributes.example)) and updated only through their generator.
+- **Agent detection.** The optional `AGENT` snippet in [`mise.base.toml`](../../configs/mise/mise.base.toml) is `1` when a coding-agent environment variable is set, with a manual override, so a project can make agent runs safe by default (for example, mocked upstreams).
+- **Check before starting the dev stack.** For multi-process stacks, expose `dev:status`, `dev:logs <process>`, and `dev:restart <process>` tasks (patterns in `mise.base.toml`). Run `dev:status` before `dev`: a second copy collides on ports. Diagnose a failing process from its logs instead of starting another stack.
+- **Stop only what you started.** Leave the developer's running processes alone, and kill by PID rather than by process name.
+
+CI defaults live in [`ci.yml`](../../configs/github/ci.yml) and [`dependabot.yml`](../../configs/github/dependabot.yml).
 
 ## Cross-Agent Skills (`cstack/skills/`)
 
