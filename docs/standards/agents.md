@@ -34,8 +34,8 @@ Template files live in [configs/agents/](../../configs/agents/).
 
 Small additions that let an agent start from a fresh checkout and work without colliding with a human:
 
-- **Cloud bootstrap plus doctor.** [`agent-setup.sh`](../../configs/scripts/agent-setup.sh) installs `mise` if missing, then runs `mise trust`, `mise install --locked`, and a frozen dependency install. Run it from a `SessionStart` hook with `--hook`: it does nothing outside cloud sessions (`CLAUDE_CODE_REMOTE=true`) and sends its output to stderr so the hook's stdout stays clean. [`agent-doctor.sh`](../../configs/scripts/agent-doctor.sh) prints a pass/fail readiness report: tools present, mise trusted, dependencies installed, hooks installed.
-- **One agent per worktree.** [`worktree-setup.sh`](../../configs/scripts/worktree-setup.sh) runs `mise trust` explicitly in the new worktree (trust is per path) and installs dependencies.
+- **Cloud bootstrap plus doctor.** [`agent-setup.sh`](../../configs/scripts/agent-setup.sh) expects `mise` (it prints the install link and exits if missing), then runs `mise trust`, `mise install --locked`, and a frozen dependency install. Run it from a `SessionStart` hook with `--hook`: it does nothing outside cloud sessions (`CLAUDE_CODE_REMOTE=true`) and sends its output to stderr so the hook's stdout stays clean. [`agent-doctor.sh`](../../configs/scripts/agent-doctor.sh) prints a pass/fail readiness report: tools present, mise trusted, dependencies installed, hooks installed.
+- **New worktrees.** Run `mise trust && mise install` once in each new worktree: mise trust is per path.
 - **Generated files** are marked `linguist-generated=true` ([example](../../configs/git/gitattributes.example)) and updated only through their generator.
 - **Agent detection.** The optional `AGENT` snippet in [`mise.base.toml`](../../configs/mise/mise.base.toml) is `1` when a coding-agent environment variable is set, with a manual override, so a project can make agent runs safe by default (for example, mocked upstreams).
 - **Check before starting the dev stack.** For multi-process stacks, expose `dev:status`, `dev:logs <process>`, and `dev:restart <process>` tasks (patterns in `mise.base.toml`). Run `dev:status` before `dev`: a second copy collides on ports. Diagnose a failing process from its logs instead of starting another stack.
@@ -45,22 +45,20 @@ Small additions that let an agent start from a fresh checkout and work without c
 
 See [skills.md](skills.md) for the full skill distribution standard and curated community skill catalog.
 
-`cstack` stores custom skills (and any selectively customized community skills with `UPSTREAM.md`) in standard `skills/<name>/SKILL.md` directories so they work with `bunx skills add`, Microsoft `apm`, or local symlinks (`mise run install:skills`).
+`cstack` stores custom skills (and any selectively customized community skills with `UPSTREAM.md`) in standard `skills/<name>/SKILL.md` directories so they work with `bunx skills add`, Microsoft `apm`, or a local copy (`mise run install:skills`).
 
 ### Installing Locally
 
-Run `mise run install:skills` from inside `cstack`. It symlinks each `skills/<name>` directory into:
+Run `mise run install:skills` from inside `cstack`. It copies each `skills/<name>` directory into:
 - `~/.gemini/antigravity/skills/` (Antigravity)
 - `~/.claude/skills/` (Claude Code)
 - `~/.codex/skills/` (Codex)
 
-Because they are symlinks, pulling `cstack` updates every harness immediately. Community skills stay opt-in (globally via `mise run install:skills:community` or `configs/agents/apm.global.yml`, and per project during `cstack-init`).
+A skill whose name already exists in a target is skipped, never overwritten. The copies are standalone, so deleting the `cstack` clone breaks nothing; pull and run the task again to pick up changes. Community skills stay opt-in (globally via `mise run install:skills:community` or `configs/agents/apm.global.yml`, and per project during `cstack-init`).
 
 ### Resolving `cstack` Inside a Skill
 
-Skills locate `cstack` docs and configs in this order:
-1. Resolve the skill's own real path (`SKILL.md` lives inside `<cstack-root>/skills/<name>/SKILL.md`), so `../../docs/` and `../../configs/` are always directly readable on local machines.
-2. If running in a remote or cloud environment without the local checkout, fetch the needed files from the `cstack` GitHub repository via `gh api` (read-only, without cloning).
+Skills that read `cstack` docs and configs look for a local checkout (`docs/` and `configs/` beside `skills/`), and otherwise fetch the needed files read-only from the `CS-5/cstack` GitHub repository via `gh api`, without cloning. An installed copy of a skill does not carry the checkout with it.
 
 ## Project-Local Library Docs
 

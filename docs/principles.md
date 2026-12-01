@@ -36,7 +36,7 @@ The baseline values behind every decision in `cstack`. Standards in `docs/standa
 - **Rebase before merging.** Update feature branches by rebasing onto the base branch, never by merging the base in, unless there is a clear, rare reason to preserve merge history.
 - **Resolve modify/delete conflicts with `git rm`.** When the base branch deleted a file the branch modified during a rebase, `git add -A` resurrects it; remove it with `git rm`.
 - **Never fast-forward merges.** Merge with `--no-ff` after rebasing so each branch or feature lands as a clear, grouped merge commit.
-- **Workflow defaults:** [configs/git/gitconfig](../configs/git/gitconfig) holds the shared git settings (no identity); include it from `~/.gitconfig`.
+- **Workflow defaults:** [configs/git/gitconfig](../configs/git/gitconfig) holds the shared git settings (no identity). Copy the ones you want into `~/.gitconfig` (or a repo's `.git/config`); `merge.ff = false` suits repos that merge with merge commits.
 - **Versioning:**
   - **SemVer** (`MAJOR.MINOR.PATCH`) for libraries, packages, and tools consumed by others.
   - **CalVer** (e.g., `YYYY.MM.DD` or `YYYY.0M.PATCH`) for deployed applications and internal services.

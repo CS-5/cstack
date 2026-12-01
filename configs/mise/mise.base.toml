@@ -19,7 +19,7 @@ _.path = ["{{config_root}}/node_modules/.bin"]
 # (for example, mocked upstreams or disabled live-credential providers). Set
 # AGENT=1 or AGENT=0 in the shell to override, e.g. a human terminal that
 # inherited an IDE agent's marker.
-AGENT = "{% if env.AGENT is defined %}{{ env.AGENT }}{% elif env.CLAUDECODE or env.CLAUDE_CODE_REMOTE == 'true' or env.CODEX_THREAD_ID or env.COPILOT_CLI or env.AI_AGENT or env.GEMINI_CLI or env.CURSOR_AGENT %}1{% else %}0{% endif %}"
+# AGENT = "{% if env.AGENT is defined %}{{ env.AGENT }}{% elif env.CLAUDECODE or env.CLAUDE_CODE_REMOTE == 'true' or env.CODEX_THREAD_ID or env.COPILOT_CLI or env.AI_AGENT or env.GEMINI_CLI or env.CURSOR_AGENT %}1{% else %}0{% endif %}"
 
 [hooks]
 postinstall = "bun install --frozen-lockfile"
@@ -87,31 +87,18 @@ description = "Apply every automatic fix in hk.pkl to all files"
 run = "hk fix --all"
 
 # "Changed" is uncommitted plus committed since the merge base with the base
-# branch, so it matches what a pull request would carry. Adapt the test lines
-# below to the repo's packages.
+# branch. `hk check --from-ref` covers only committed changes and bare `hk check`
+# only uncommitted ones, hence two calls. Monorepos adapt the test line.
 [tasks.verify]
-description = "Pre-handoff gate: hk check over everything changed since the base branch, then tests for changed packages"
+description = "Pre-handoff gate: hk check over everything changed since the base branch, then tests"
 depends = ["install"]
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
-base_ref=${BASE_BRANCH:-$(git symbolic-ref --short -q refs/remotes/origin/HEAD || echo origin/main)}
-base=$(git merge-base HEAD "$base_ref")
-changed=$( { git diff --name-only --diff-filter=d "$base"; git ls-files -o --exclude-standard; } | sort -u)
-# Bare `hk check` sees only uncommitted files, so hand it the whole change.
-if [ -n "$changed" ]; then
-  tr '\n' '\0' <<<"$changed" | hk check --files0-from -
-fi
-# Output is shown only for a failing suite.
-suite() {
-  local log
-  log=$(mktemp)
-  if ! mise run "$1" >"$log" 2>&1; then cat "$log"; rm -f "$log"; exit 1; fi
-  rm -f "$log"
-  echo "$1: ok"
-}
-# Monorepo: one line per package, e.g. `grep -q '^web/' <<<"$changed" && suite test:web`.
-if [ -n "$changed" ]; then suite test; fi
+base=$(git merge-base HEAD "${BASE_BRANCH:-origin/main}")
+hk check --from-ref "$base"   # committed since the base
+hk check                      # uncommitted
+mise run test
 '''
 
 [tasks."hooks:install"]

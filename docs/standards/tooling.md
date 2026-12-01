@@ -25,7 +25,7 @@ Projects expose the same core tasks in `mise.toml` (wrapping `package.json` scri
 | `mise run check` | `hk check` over changed files: fast, and the same steps as pre-commit and the agent stop hook |
 | `mise run check:all` | `hk check --all`: every check step over all files (CI) |
 | `mise run fix` / `fix:all` | `hk fix` over changed files / over all files |
-| `mise run verify` | Pre-handoff gate: `check` over everything changed since the merge base with the base branch, plus tests for the changed packages; prints output only for failing suites |
+| `mise run verify` | Pre-handoff gate: `check` over everything changed since the merge base with the base branch, plus tests |
 | `mise run fmt` / `fmt:check` | Write or verify formatting |
 | `mise run lint` / `lint:fix` | Run linter (warnings fail) / apply safe lint autofixes |
 | `mise run typecheck` | Type-check all tsconfig projects (and regenerate platform types if applicable) |

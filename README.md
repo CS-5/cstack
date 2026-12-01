@@ -51,7 +51,7 @@ Pick whichever workflow fits how you use `cstack`:
   ```bash
   bunx skills add CS-5/cstack -g
   ```
-- **Local clone or fork (live symlinks into Antigravity, Claude Code, and Codex):**
+- **Local clone or fork (copies into Antigravity, Claude Code, and Codex; skips skills that already exist there, and re-copy after pulling to update):**
   ```bash
   mise run install:skills
   ```

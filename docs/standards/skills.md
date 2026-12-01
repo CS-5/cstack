@@ -20,7 +20,7 @@ Because `cstack` uses standard `skills/<name>/SKILL.md` folders, users can pick 
   ```bash
   bunx skills add CS-5/cstack -g
   ```
-- **Local clone / fork (auto-updating symlinks):**
+- **Local clone / fork (copies; skips skills that already exist in a target):**
   ```bash
   mise run install:skills
   ```

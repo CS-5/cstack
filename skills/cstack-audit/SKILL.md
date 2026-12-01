@@ -9,7 +9,7 @@ Compare an existing repository against current `cstack` standards and produce a 
 
 ## Locating `cstack`
 
-Resolve the real directory containing this `SKILL.md` file: `../../docs/` and `../../configs/` hold the canonical standards and templates. If running without a local checkout, read from the `cstack` GitHub repo via `gh api` without cloning.
+The canonical standards and templates are `docs/` and `configs/` in a local checkout of `CS-5/cstack` (beside `skills/`). If there is no local checkout, read them read-only from `CS-5/cstack` via `gh api` without cloning.
 
 ## Inventory the Repo's Tools
 

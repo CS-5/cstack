@@ -5,7 +5,7 @@ description: Workflow for docs/standards/testing.md. Use whenever writing, chang
 
 # Test audit
 
-The value bar is the Testing Charter in `docs/standards/testing.md` (in the `cstack` checkout, or read it via `gh api`): "No Tests Unless Earned", the high-value and banned lists, and "Break It to Prove It". This skill is the procedure. Read the project's `AGENTS.md` and testing rules first; they win on conflict.
+The value bar is the Testing Charter in `docs/standards/testing.md` (in a `CS-5/cstack` checkout, or read it from `CS-5/cstack` via `gh api`): "No Tests Unless Earned", the high-value and banned lists, and "Break It to Prove It". This skill is the procedure. Read the project's `AGENTS.md` and testing rules first; they win on conflict.
 
 Modes: **authoring** (gate each new test), **audit** (focused sweep), **campaign** (one whole subsystem; read [CAMPAIGN.md](CAMPAIGN.md) first).
 

@@ -9,7 +9,7 @@ Initialize a new project following `cstack` standards rather than static boilerp
 
 ## Locating `cstack`
 
-Resolve the real directory containing this `SKILL.md` file: `../../docs/` and `../../configs/` are the local `cstack` specs and config templates. If running in a remote session without the local `cstack` checkout, fetch the needed files read-only via `gh api` without cloning.
+The `cstack` specs and config templates are `docs/` and `configs/` in a local checkout of `CS-5/cstack` (beside `skills/`). If there is no local checkout, fetch the needed files read-only from `CS-5/cstack` via `gh api` without cloning.
 
 ## Workflow
 
@@ -42,7 +42,7 @@ Resolve the real directory containing this `SKILL.md` file: `../../docs/` and `.
      - Tailor `configs/agents/AGENTS.template.md` → `AGENTS.md` and copy `configs/agents/CLAUDE.md` → `CLAUDE.md` (containing only `@AGENTS.md`).
      - Create `CODING_STANDARDS.md` naming each rule's enforcer and summarizing the project's boundaries, comment discipline, and Testing Charter.
      - Copy `configs/agents/claude-settings.json` → `.claude/settings.json` and `configs/agents/codex-hooks.json` → `.codex/hooks.json`.
-     - Offer the optional agent-ready kit: `configs/scripts/` (`agent-setup.sh`, `agent-doctor.sh`, `worktree-setup.sh`), and `configs/git/gitattributes.example` → `.gitattributes`.
+     - Offer the optional agent-ready kit: `configs/scripts/` (`agent-setup.sh`, `agent-doctor.sh`), and `configs/git/gitattributes.example` → `.gitattributes`.
      - Offer the archetype's recommended community skills from `docs/standards/skills.md`: if accepted, copy the matching starter manifest (`configs/agents/apm.web.yml` or `configs/agents/apm.go.yml` → `apm.yml`) and run `apm install` (or install via `bunx skills add` if the project does not use APM).
 
 4. **Verify Before Finishing**

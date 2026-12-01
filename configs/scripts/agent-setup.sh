@@ -23,13 +23,10 @@ fi
 cd "$(git rev-parse --show-toplevel)"
 export MISE_CHECK_NEW_VERSIONS=false
 
-mise_bin=$(command -v mise || true)
-if [ -z "$mise_bin" ]; then
-  mise_bin="$HOME/.local/bin/mise"
-  [ -x "$mise_bin" ] || curl --fail --silent --show-error --location --retry 3 https://mise.run | sh
+if ! command -v mise >/dev/null; then
+  echo "mise is not installed. Install it from https://mise.jdx.dev and rerun." >&2
+  exit 1
 fi
-mise_dir=$(dirname "$mise_bin")
-export PATH="$mise_dir:$PATH"
 
 mise trust
 mise install --locked
