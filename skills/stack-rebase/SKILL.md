@@ -7,7 +7,7 @@ description: Rebase a stack of dependent branches onto a moved base branch in on
 
 A stack is a chain of branches where each builds on the one below. Rebase the whole chain onto the base branch; never merge the base branch into any layer.
 
-1. **Map the stack.** Find the base branch (the one `AGENTS.md` names for integration, else `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`) and the layers, bottom to top. With the `gh stack` extension, `gh stack view` lists them; otherwise follow PR bases (`gh pr list --json headRefName,baseRefName`) or ask. Confirm every layer is committed and clean.
+1. **Map the stack.** Find the base branch (the one `AGENTS.md` names for integration, else `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`, or without `gh` `git symbolic-ref --short refs/remotes/origin/HEAD` (strip `origin/`), else ask the user) and the layers, bottom to top. With the `gh stack` extension, `gh stack view` lists them; otherwise follow PR bases (`gh pr list --json headRefName,baseRefName`); without `gh`, read the chain from `git log --oneline --decorate --graph --branches`, or ask. Confirm every layer is committed and clean.
 2. **Rebase in one pass.** `git fetch`, check out the top branch, then:
 
    ```bash

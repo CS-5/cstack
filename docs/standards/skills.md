@@ -6,7 +6,8 @@
 
 | Category | Location | Distribution |
 | --- | --- | --- |
-| Custom `cstack` skills: `cstack-init`, `cstack-audit`, `cstack-refresh`, `cstack-retro`, plus personal workflow skills `test-audit`, `deslop`, `land-cleanup`, `stack-rebase`, `review-checkout`, `fix-ci`, `status-brief` | `skills/<name>/SKILL.md` | Installed directly via `bunx skills add`, `apm install -g`, or `mise run install:skills` |
+| Custom `cstack` skills: `cstack-init`, `cstack-audit`, `cstack-refresh`, `cstack-retro` | `skills/<name>/SKILL.md` | Installed directly via `bunx skills add`, `apm install -g`, or `mise run install:skills` |
+| Optional personal workflow skills: `test-audit`, `deslop`, `land-cleanup`, `stack-rebase`, `review-checkout`, `fix-ci`, `status-brief` | `skills/<name>/SKILL.md` | Installable one at a time: `bunx skills add CS-5/cstack -g --skill <name>` |
 | Customized / trimmed community skills | `skills/<name>/SKILL.md` + `UPSTREAM.md` | Vendored with recorded upstream URL, commit SHA, and local edits; tracked by `cstack-refresh` |
 | Unmodified community skills (global) | Catalog below + `configs/agents/apm.global.yml` | Opt-in install via `apm` or `bunx skills add` |
 | Unmodified community skills (project) | Archetype docs + `configs/agents/apm.{web,go}.yml` | Offered per project during `cstack-init` |

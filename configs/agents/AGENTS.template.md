@@ -22,7 +22,7 @@ Under `mise` paranoid trust mode, editing `mise.toml` revokes trust; re-run `mis
 | Command | What it does |
 | --- | --- |
 | `mise run check` | `hk check` over changed files (same steps as pre-commit and the agent stop hook) |
-| `mise run check:all` | The same checks over all files (CI) |
+| `mise run check:all` | The same checks over all files |
 | `mise run fix` / `fix:all` | Auto-format and auto-fix lint over changed files / all files |
 | `mise run verify` | Pre-handoff gate: checks over the change since the base branch, plus tests |
 | `mise run typecheck` | Typecheck all project references |

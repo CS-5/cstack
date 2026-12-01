@@ -75,7 +75,7 @@ description = "Run every hk.pkl check step over changed files (same steps as pre
 run = "hk check"
 
 [tasks."check:all"]
-description = "Run every hk.pkl check step over all files (CI)"
+description = "Run every hk.pkl check step over all files"
 run = "hk check --all"
 
 [tasks.fix]

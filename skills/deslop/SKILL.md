@@ -5,7 +5,7 @@ description: Remove AI code slop from the current branch's diff against the base
 
 # Deslop
 
-Diff the branch against its base branch (the one `AGENTS.md` names for integration, else `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`) and remove AI slop introduced on this branch. Touch only lines the branch added.
+Diff the branch against its base branch (the one `AGENTS.md` names for integration, else `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`, or without `gh` `git symbolic-ref --short refs/remotes/origin/HEAD` (strip `origin/`), else ask the user) and remove AI slop introduced on this branch. Touch only lines the branch added.
 
 Slop includes:
 

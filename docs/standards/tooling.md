@@ -23,7 +23,7 @@ Projects expose the same core tasks in `mise.toml` (wrapping `package.json` scri
 | Task | Responsibility |
 | --- | --- |
 | `mise run check` | `hk check` over changed files: fast, and the same steps as pre-commit and the agent stop hook |
-| `mise run check:all` | `hk check --all`: every check step over all files (CI) |
+| `mise run check:all` | `hk check --all`: every check step over all files |
 | `mise run fix` / `fix:all` | `hk fix` over changed files / over all files |
 | `mise run verify` | Pre-handoff gate: `check` over everything changed since the merge base with the base branch, plus tests |
 | `mise run fmt` / `fmt:check` | Write or verify formatting |
@@ -43,7 +43,6 @@ Additional tasks when applicable: `db:generate`, `db:migrate:local`, `db:migrate
 | Entry point | Command | Behavior |
 | --- | --- | --- |
 | Git `pre-commit` | `hk run pre-commit` | Checks only; never rewrites or restages files |
-| CI | `mise run check:all` | Every check step over all files, plus tests |
 | Manual check / autofix | `mise run check` / `mise run fix` | Changed files; fixes come only from `fix`, never from a hook |
 | Pre-handoff | `mise run verify` | Checks over the change since the merge base, plus changed packages' tests |
 | Agent turn-end hook | `mise -q exec -- hk agent stop-hook --target <harness>` | Runs `check` steps with `--safe` over changed files |

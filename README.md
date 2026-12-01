@@ -35,6 +35,9 @@ Rather than maintaining boilerplate templates that quickly rot, `cstack` documen
 - [skills/cstack-audit/SKILL.md](skills/cstack-audit/SKILL.md): Audit an existing repo for drift and low-signal tests.
 - [skills/cstack-refresh/SKILL.md](skills/cstack-refresh/SKILL.md): Check upstream tooling/rules and propose updates to `cstack`.
 - [skills/cstack-retro/SKILL.md](skills/cstack-retro/SKILL.md): Harvest real-world lessons from a project back into `cstack`.
+
+Optional personal workflow skills (install any one with `bunx skills add CS-5/cstack -g --skill <name>`):
+
 - [skills/test-audit/SKILL.md](skills/test-audit/SKILL.md): Authoring gate and audit workflow for the Testing Charter.
 - [skills/deslop/SKILL.md](skills/deslop/SKILL.md): Strip AI slop from the branch's diff against the base branch.
 - [skills/land-cleanup/SKILL.md](skills/land-cleanup/SKILL.md): Remove merged branches and clean worktrees after landing.
