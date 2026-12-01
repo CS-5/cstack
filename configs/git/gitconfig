@@ -1,8 +1,5 @@
 # Workflow defaults, no identity. Use: add `[include] path = <path-to-cstack>/configs/git/gitconfig` to ~/.gitconfig.
 
-[init]
-  defaultBranch = main
-
 [pull]
   rebase = true
 
@@ -14,37 +11,3 @@
 
 [rerere]
   enabled = true
-  autoupdate = true
-
-[diff]
-  algorithm = histogram
-  colorMoved = plain
-  mnemonicPrefix = true
-
-[push]
-  autoSetupRemote = true
-
-[commit]
-  verbose = true
-
-[branch]
-  sort = -committerdate
-
-[tag]
-  sort = -version:refname
-
-[column]
-  ui = auto
-
-[alias]
-  pushfwl = push --force-with-lease
-
-# Optional: sign commits and tags with an SSH key.
-# [commit]
-#   gpgSign = true
-# [tag]
-#   gpgSign = true
-# [gpg]
-#   format = ssh
-# [user]
-#   signingKey = <your-signing-key>
