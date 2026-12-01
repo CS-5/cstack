@@ -13,6 +13,8 @@ The `cstack` specs and config templates are `docs/` and `configs/` in a local ch
 
 ## Workflow
 
+0. **Confirm the folder is new.** If it already holds a project (source files, a package manifest, `mise.toml`, `AGENTS.md`, and so on), stop and suggest `cstack-audit`, which adopts existing structure. Never overwrite an existing file without asking.
+
 1. **Short Discovery Interview** (skip anything the user already specified):
    - Project name and one-sentence purpose.
    - Archetype:
