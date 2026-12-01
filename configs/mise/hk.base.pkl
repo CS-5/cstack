@@ -1,5 +1,6 @@
 /// Base hk.pkl template for TypeScript projects.
-/// pre-commit only checks and never rewrites files; `mise run fix` applies fixes.
+/// pre-commit runs the style steps check-only and never rewrites files; `check` adds typecheck;
+/// `mise run fix` applies fixes.
 /// Add `shellcheck` / `actionlint` builtins when the repo has shell scripts / workflows.
 /// Pin the hk release URL and min_hk_version to match mise.toml.
 amends "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Config.pkl"
@@ -45,26 +46,25 @@ local typecheck = new Step {
   }
 }
 
-// Whole-workspace: knip needs the full module graph, so the step is not run per file.
-local knip = new Step {
-  glob = List("**/*.ts", "**/*.tsx", "**/package.json", "knip.json*")
-  check = new CommandSpec {
-    command = "knip --no-progress"
-    effect = "read"
-  }
-}
+// Enable when the repo uses knip. It needs the full module graph, so the step is not run per file.
+// local knip = new Step {
+//   glob = List("**/*.ts", "**/*.tsx", "**/package.json", "knip.json*")
+//   check = new CommandSpec {
+//     command = "knip --no-progress"
+//     effect = "read"
+//   }
+// }
 
-// Fast steps shared by pre-commit, `mise run check`, and the agent stop hook.
+// Shared by `mise run check` and the agent stop hook; add `["knip"] = knip` here once enabled.
 local checks = new Mapping<String, Step> {
   ...style
   ["typecheck"] = typecheck
-  ["knip"] = knip
 }
 
 hooks {
   ["pre-commit"] {
     stash = "git"
-    steps = checks
+    steps = style
   }
   ["check"] {
     steps = checks

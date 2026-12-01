@@ -17,7 +17,7 @@ Projects work seamlessly across **Antigravity**, **Claude Code**, and **Codex** 
 
 ## Universal Verification Hooks (`mise` + `hk`)
 
-Every harness delegates checks to the same `hk.pkl` through `mise -q exec` (agent hooks execute in a plain shell where `mise` may not be activated; `-q` keeps mise notices out of the hook's JSON reply). Run one agent per worktree; a session deliberately sharing a checkout with another agent starts with `AGENT_STOP_HOOK=off`, which skips the hook for that session only:
+Every harness delegates checks to the same `hk.pkl` through `mise -q exec` (agent hooks execute in a plain shell where `mise` may not be activated; `-q` keeps mise notices out of the hook's JSON reply). Prefer one agent per worktree; a session deliberately sharing a checkout with another agent starts with `AGENT_STOP_HOOK=off`, which skips the hook for that session only:
 
 - **Claude Code (`.claude/settings.json`):**
   - `Stop` hook runs `[ "${AGENT_STOP_HOOK:-on}" = off ] || mise -q exec -- hk agent stop-hook --target claude-code --timeout 570`.
@@ -39,7 +39,7 @@ Small additions that let an agent start from a fresh checkout and work without c
 - **Generated files** are marked `linguist-generated=true` ([example](../../configs/git/gitattributes.example)) and updated only through their generator.
 - **Agent detection.** The optional `AGENT` snippet in [`mise.base.toml`](../../configs/mise/mise.base.toml) is `1` when a coding-agent environment variable is set, with a manual override, so a project can make agent runs safe by default (for example, mocked upstreams).
 - **Check before starting the dev stack.** For multi-process stacks, expose `dev:status`, `dev:logs <process>`, and `dev:restart <process>` tasks (patterns in `mise.base.toml`). Run `dev:status` before `dev`: a second copy collides on ports. Diagnose a failing process from its logs instead of starting another stack.
-- **Stop only what you started.** Leave the developer's running processes alone, and kill by PID rather than by process name.
+- **Stop only what you started.** Leave the developer's running processes alone.
 
 ## Cross-Agent Skills (`cstack/skills/`)
 

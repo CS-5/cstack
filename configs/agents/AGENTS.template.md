@@ -21,7 +21,7 @@ Under `mise` paranoid trust mode, editing `mise.toml` revokes trust; re-run `mis
 
 | Command | What it does |
 | --- | --- |
-| `mise run check` | `hk check` over changed files (same steps as pre-commit and the agent stop hook) |
+| `mise run check` | `hk check` over changed files (same steps as the agent stop hook; pre-commit runs the style subset) |
 | `mise run check:all` | The same checks over all files |
 | `mise run fix` / `fix:all` | Auto-format and auto-fix lint over changed files / all files |
 | `mise run verify` | Pre-handoff gate: checks over the change since the base branch, plus tests |
@@ -46,7 +46,7 @@ Under `mise` paranoid trust mode, editing `mise.toml` revokes trust; re-run `mis
 
 ## Git
 
-- Rebase feature branches onto the base branch before merging; merge with `--no-ff`. Never merge the base branch into a feature branch.
+- Prefer rebasing onto the base branch over merging it in; merge feature branches with `--no-ff`.
 
 ## `CLAUDE.md`
 

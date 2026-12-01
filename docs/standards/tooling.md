@@ -18,11 +18,18 @@ idiomatic_version_file_enable_tools = []
 
 ### Standard Task Contract
 
-Projects expose the same core tasks in `mise.toml` (wrapping `package.json` scripts or Go commands as appropriate) so humans, CI, and agents never guess command names:
+Every project provides two goals, whatever they are called:
+
+| Required goal | What it is |
+| --- | --- |
+| Fast check | Format, lint, and typecheck steps over changed files |
+| Full gate | Checks over everything changed since the base branch, plus tests; run before handoff |
+
+The names below are recommended, as shown in [mise.base.toml](../../configs/mise/mise.base.toml), so humans and agents never guess command names. They wrap `package.json` scripts or Go commands as appropriate:
 
 | Task | Responsibility |
 | --- | --- |
-| `mise run check` | `hk check` over changed files: fast, and the same steps as pre-commit and the agent stop hook |
+| `mise run check` | `hk check` over changed files: fast, and the same steps as the agent stop hook (pre-commit runs the style subset) |
 | `mise run check:all` | `hk check --all`: every check step over all files |
 | `mise run fix` / `fix:all` | `hk fix` over changed files / over all files |
 | `mise run verify` | Pre-handoff gate: `check` over everything changed since the merge base with the base branch, plus tests |
@@ -42,9 +49,9 @@ Additional tasks when applicable: `db:generate`, `db:migrate:local`, `db:migrate
 
 | Entry point | Command | Behavior |
 | --- | --- | --- |
-| Git `pre-commit` | `hk run pre-commit` | Checks only; never rewrites or restages files |
-| Manual check / autofix | `mise run check` / `mise run fix` | Changed files; fixes come only from `fix`, never from a hook |
-| Pre-handoff | `mise run verify` | Checks over the change since the merge base, plus changed packages' tests |
+| Git `pre-commit` | `hk run pre-commit` | Checks only by default; fix-and-restage is an accepted choice |
+| Manual check / autofix | `mise run check` / `mise run fix` | Changed files; fixes come from `fix` |
+| Pre-handoff | `mise run verify` | Checks over the change since the merge base, plus tests |
 | Agent turn-end hook | `mise -q exec -- hk agent stop-hook --target <harness>` | Runs `check` steps with `--safe` over changed files |
 
 ### `hk.pkl` Rules

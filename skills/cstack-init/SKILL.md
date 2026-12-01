@@ -31,7 +31,7 @@ The `cstack` specs and config templates are `docs/` and `configs/` in a local ch
 
 3. **Scaffold From Canonical Configs**
    - Copy and tailor `configs/mise/mise.base.toml` → `mise.toml` (pin concrete tool versions, keep `minimum_release_age = "7d"` and `idiomatic_version_file_enable_tools = []`).
-   - Copy and tailor `configs/mise/hk.base.pkl` → `hk.pkl` (keep `fail_fast = false` and explicit `effect` on custom steps; pre-commit only checks). Keep the task contract in `mise.toml`: `check`, `check:all`, `fix`, `fix:all`, and `verify`.
+   - Copy and tailor `configs/mise/hk.base.pkl` → `hk.pkl` (keep `fail_fast = false` and explicit `effect` on custom steps; pre-commit checks by default). Set up the recommended task names in `mise.toml` (see the task contract in `docs/standards/tooling.md`).
    - For TypeScript (`web-spa` / `ts-service`):
      - Copy `configs/typescript/tsconfig.base.json`, `oxfmt.json` → `.oxfmtrc.json`, `oxlint.config.ts` (trimming UI plugins if `ts-service`), `bunfig.toml` (or `pnpm-workspace.yaml`), and `configs/typescript/anti-slop/` → `tools/oxlint/anti-slop/`.
      - Pin `@oxlint/plugins` to the exact same version as `oxlint`.
