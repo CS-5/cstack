@@ -24,7 +24,7 @@ Read only the files relevant to your task:
 
 | Command | Purpose |
 | --- | --- |
-| `mise run install:skills` | Symlink `skills/*` into global Antigravity, Claude Code, and Codex skill directories |
+| `mise run install:skills` | Copy `skills/*` into global Antigravity, Claude Code, and Codex skill directories, skipping names that already exist |
 | `mise run check` | Validate markdown links, config syntax, and skill frontmatter |
 
 ## `CLAUDE.md`

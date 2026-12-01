@@ -1,0 +1,13 @@
+# Workflow defaults, no identity. Copy the settings you want into ~/.gitconfig (or a repo's .git/config).
+
+[pull]
+  rebase = true
+
+[merge]
+  # Suits repos that rebase branches onto the base, then merge with a merge commit.
+  ff = false
+  # Shows the common ancestor inside conflict hunks.
+  conflictstyle = zdiff3
+
+[rerere]
+  enabled = true

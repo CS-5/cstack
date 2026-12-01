@@ -10,8 +10,19 @@ Rather than maintaining boilerplate templates that quickly rot, `cstack` documen
 ## Architecture (3 Layers)
 
 1. **Specs & Decisions (`docs/`):** Modular documents recording *what* is chosen, *why*, *how it is enforced*, and *when to break the rule*. Agents load only the standards and archetype that apply.
-2. **Canonical Config Primitives (`configs/`):** Ready-to-copy executable truth (`oxlint.config.ts`, `tsconfig.base.json`, `.golangci.yml`, `mise.base.toml`, `hk.base.pkl`, agent hook templates, and vendored `anti-slop` gap rules).
+2. **Canonical Config Primitives (`configs/`):** Ready-to-copy executable truth (`oxlint.config.ts`, `tsconfig.base.json`, `.golangci.yml`, `mise.base.toml`, `hk.base.pkl`, agent hook templates, vendored `anti-slop` gap rules, a git workflow config, and agent bootstrap scripts).
 3. **Cross-Agent Skills (`skills/`):** Standard `SKILL.md` workflows usable across Antigravity, Claude Code, and Codex with no custom CLI or npm package.
+
+## Quick Start: Ask Your Agent
+
+Nothing to install or clone. Paste one of these into any coding agent:
+
+- **New project** (applies `cstack`'s defaults):
+  > Set up this folder as a new project with cstack (https://github.com/CS-5/cstack). Read `skills/cstack-init/SKILL.md` from that repo and follow it, fetching the docs and configs it references from the same repo.
+- **Existing repo** (adopts what is already there):
+  > Audit this repo against cstack (https://github.com/CS-5/cstack). Read `skills/cstack-audit/SKILL.md` from that repo and follow it. Ask me what to keep or replace before changing anything.
+- **Git settings** (machine-wide):
+  > Show me the settings in `configs/git/gitconfig` from https://github.com/CS-5/cstack, then add the ones I approve to my `~/.gitconfig`.
 
 ## Quick Index
 
@@ -36,6 +47,16 @@ Rather than maintaining boilerplate templates that quickly rot, `cstack` documen
 - [skills/cstack-refresh/SKILL.md](skills/cstack-refresh/SKILL.md): Check upstream tooling/rules and propose updates to `cstack`.
 - [skills/cstack-retro/SKILL.md](skills/cstack-retro/SKILL.md): Harvest real-world lessons from a project back into `cstack`.
 
+Optional personal workflow skills (install any one with `bunx skills add CS-5/cstack -g --skill <name>`):
+
+- [skills/test-audit/SKILL.md](skills/test-audit/SKILL.md): Authoring gate and audit workflow for the Testing Charter.
+- [skills/deslop/SKILL.md](skills/deslop/SKILL.md): Strip AI slop from the branch's diff against the base branch.
+- [skills/land-cleanup/SKILL.md](skills/land-cleanup/SKILL.md): Remove merged branches and clean worktrees after landing.
+- [skills/stack-rebase/SKILL.md](skills/stack-rebase/SKILL.md): Rebase a stack of dependent branches onto a moved base branch and verify each layer.
+- [skills/status-brief/SKILL.md](skills/status-brief/SKILL.md): Summarize in-flight work and surface the next blocking decision.
+- [skills/review-checkout/SKILL.md](skills/review-checkout/SKILL.md): Move an agent's branch into the main checkout for review.
+- [skills/fix-ci/SKILL.md](skills/fix-ci/SKILL.md): Diagnose and fix failing CI on a PR or branch.
+
 ## Installing Skills
 
 Pick whichever workflow fits how you use `cstack`:
@@ -44,7 +65,7 @@ Pick whichever workflow fits how you use `cstack`:
   ```bash
   bunx skills add CS-5/cstack -g
   ```
-- **Local clone or fork (live symlinks into Antigravity, Claude Code, and Codex):**
+- **Local clone or fork (copies into Antigravity, Claude Code, and Codex; skips skills that already exist there, and re-copy after pulling to update):**
   ```bash
   mise run install:skills
   ```
@@ -53,4 +74,4 @@ Pick whichever workflow fits how you use `cstack`:
   mise run install:skills:community
   ```
 
-To use `cstack` in a new empty folder, invoke `cstack-init` from any agent. To check an existing repo against current standards, invoke `cstack-audit`.
+With the skills installed, invoke `cstack-init` in a new empty folder or `cstack-audit` in an existing repo.

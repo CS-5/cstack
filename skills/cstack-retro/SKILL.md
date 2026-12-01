@@ -9,7 +9,7 @@ Turn lessons learned in real projects into durable upgrades to `cstack` so the s
 
 ## Locating `cstack`
 
-Resolve the real directory containing this `SKILL.md` file to locate the local `cstack` checkout (`../../docs/`, `../../configs/`).
+Work in a local checkout of `CS-5/cstack` (`docs/`, `configs/`). If there is none, read the files from `CS-5/cstack` via `gh api` and ask where to clone before editing.
 
 ## Workflow
 

@@ -15,6 +15,12 @@ hk = "latest"
 [env]
 _.path = ["{{config_root}}/node_modules/.bin"]
 
+# Detect coding-agent runs so a project can make them safe by default
+# (for example, mocked upstreams or disabled live-credential providers). Set
+# AGENT=1 or AGENT=0 in the shell to override, e.g. a human terminal that
+# inherited an IDE agent's marker.
+AGENT = "{% if env.AGENT is defined %}{{ env.AGENT }}{% elif env.CLAUDECODE or env.CLAUDE_CODE_REMOTE == 'true' or env.CODEX_THREAD_ID or env.COPILOT_CLI or env.AI_AGENT or env.GEMINI_CLI or env.CURSOR_AGENT %}1{% else %}0{% endif %}"
+
 [hooks]
 postinstall = "bun install --frozen-lockfile"
 
@@ -65,15 +71,53 @@ depends = ["install"]
 run = "bun run test"
 
 [tasks.check]
-description = "Full verification gate: typecheck, lint, fmt:check, test"
-depends = ["install"]
-run = "bun run check"
+description = "Run every hk.pkl check step over changed files (same steps as pre-commit and the agent stop hook)"
+run = "hk check"
+
+[tasks."check:all"]
+description = "Run every hk.pkl check step over all files"
+run = "hk check --all"
 
 [tasks.fix]
-description = "Format and autofix lint across the repo"
-depends = ["install"]
+description = "Apply every automatic fix in hk.pkl to changed files"
+run = "hk fix"
+
+[tasks."fix:all"]
+description = "Apply every automatic fix in hk.pkl to all files"
 run = "hk fix --all"
+
+# "Changed" is uncommitted plus committed since the merge base with the base
+# branch. `hk check --from-ref` covers only committed changes and bare `hk check`
+# only uncommitted ones, hence two calls. Monorepos adapt the test line.
+[tasks.verify]
+description = "Pre-handoff gate: hk check over everything changed since the base branch, then tests"
+depends = ["install"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+base=$(git merge-base HEAD "${BASE_BRANCH:-origin/main}")
+hk check --from-ref "$base"   # committed since the base
+hk check                      # uncommitted
+mise run test
+'''
 
 [tasks."hooks:install"]
 description = "Install git hooks via hk"
 run = "hk install --mise"
+
+# Optional pattern for multi-process dev stacks (shown with process-compose):
+# agents check what is running, read logs, and restart one process rather than
+# starting a second copy of the stack.
+# [tasks."dev:status"]
+# description = "List this checkout's running stack processes as JSON"
+# run = 'process-compose -p "${PC_PORT_NUM:-8080}" process list --output json'
+#
+# [tasks."dev:logs"]
+# description = "Read the last 100 log lines for one process"
+# usage = 'arg "<process>" help="Process name"'
+# run = 'process-compose -p "${PC_PORT_NUM:-8080}" process logs --tail 100 --follow=false "$usage_process"'
+#
+# [tasks."dev:restart"]
+# description = "Restart one process in this checkout's running stack"
+# usage = 'arg "<process>" help="Process name"'
+# run = 'process-compose -p "${PC_PORT_NUM:-8080}" process restart "$usage_process"'

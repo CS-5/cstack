@@ -3,7 +3,7 @@ idiomatic_version_file_enable_tools = []
 minimum_release_age = "7d"
 
 [tasks."install:skills"]
-description = "Symlink cstack's own skills into global Antigravity, Claude Code, and Codex skill directories"
+description = "Copy cstack's own skills into global Antigravity, Claude Code, and Codex skill directories, skipping any skill that already exists there"
 run = """
 #!/usr/bin/env bash
 set -euo pipefail
@@ -17,9 +17,13 @@ for target in "${targets[@]}"; do
   mkdir -p "$target"
   for skill_dir in "$root"/skills/*/; do
     skill_name="$(basename "$skill_dir")"
-    ln -sfn "${skill_dir%/}" "$target/$skill_name"
+    if [ -e "$target/$skill_name" ]; then
+      echo "skipped $skill_name: already exists in $target"
+      continue
+    fi
+    cp -R "${skill_dir%/}" "$target/$skill_name"
   done
-  echo "Linked cstack skills into $target"
+  echo "Copied cstack skills into $target"
 done
 """
 

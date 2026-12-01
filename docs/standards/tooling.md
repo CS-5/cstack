@@ -18,12 +18,21 @@ idiomatic_version_file_enable_tools = []
 
 ### Standard Task Contract
 
-Every project exposes the same core tasks in `mise.toml` (wrapping `package.json` scripts or Go commands as appropriate) so humans, CI, and agents never guess command names:
+Every project provides two goals, whatever they are called:
+
+| Required goal | What it is |
+| --- | --- |
+| Fast check | Format, lint, and typecheck steps over changed files |
+| Full gate | Checks over everything changed since the base branch, plus tests; run before handoff |
+
+The names below are recommended, as shown in [mise.base.toml](../../configs/mise/mise.base.toml), so humans and agents never guess command names. They wrap `package.json` scripts or Go commands as appropriate:
 
 | Task | Responsibility |
 | --- | --- |
-| `mise run check` | Full verification gate: typecheck, lint, format check, dead-code check, and tests |
-| `mise run fix` | Auto-format and auto-fix lint findings across the repo (`hk fix --all`) |
+| `mise run check` | `hk check` over changed files: fast, and the same steps as the agent stop hook (pre-commit runs the style subset) |
+| `mise run check:all` | `hk check --all`: every check step over all files |
+| `mise run fix` / `fix:all` | `hk fix` over changed files / over all files |
+| `mise run verify` | Pre-handoff gate: `check` over everything changed since the merge base with the base branch, plus tests |
 | `mise run fmt` / `fmt:check` | Write or verify formatting |
 | `mise run lint` / `lint:fix` | Run linter (warnings fail) / apply safe lint autofixes |
 | `mise run typecheck` | Type-check all tsconfig projects (and regenerate platform types if applicable) |
@@ -32,7 +41,7 @@ Every project exposes the same core tasks in `mise.toml` (wrapping `package.json
 | `mise run build` | Production build |
 | `mise run hooks:install` | Install git hooks via `hk install --mise` |
 
-Additional standard tasks when applicable: `db:generate`, `db:migrate:local`, `db:migrate:remote`, `deploy`, `vuln` (`govulncheck` for Go).
+Additional tasks when applicable: `db:generate`, `db:migrate:local`, `db:migrate:remote`, `deploy`, `vuln` (`govulncheck` for Go), and `dev:status` / `dev:logs` / `dev:restart` for multi-process dev stacks (see [agents.md](agents.md)).
 
 ## Check Orchestration & Hooks: `hk`
 
@@ -40,16 +49,17 @@ Additional standard tasks when applicable: `db:generate`, `db:migrate:local`, `d
 
 | Entry point | Command | Behavior |
 | --- | --- | --- |
-| Git `pre-commit` | `hk run pre-commit` | Runs fast checks (or fixes + restages on personal repos) |
-| Git `pre-push` / CI | `mise run check` | Full verification gate including whole-program checks |
-| Manual autofix | `mise run fix` | `hk fix --all` across the repo |
-| Agent turn-end hook | `mise x -- hk agent stop-hook --target <harness>` | Runs `check` steps with `--safe` over changed files |
+| Git `pre-commit` | `hk run pre-commit` | Checks only by default; fix-and-restage is an accepted choice |
+| Manual check / autofix | `mise run check` / `mise run fix` | Changed files; fixes come from `fix` |
+| Pre-handoff | `mise run verify` | Checks over the change since the merge base, plus tests |
+| Agent turn-end hook | `mise -q exec -- hk agent stop-hook --target <harness>` | Runs `check` steps with `--safe` over changed files |
 
 ### `hk.pkl` Rules
 - Set `fail_fast = false` so one run surfaces every issue.
 - Every custom `CommandSpec` declares `effect = "read"` or `effect = "write"` so `hk agent stop-hook` (`--safe`) accepts it.
 - Sequence steps that modify the same file with `depends` (for example, `oxlint` depends on `oxfmt`, or vice versa) so fixers never race.
-- Include built-in hygiene checks (`trailing_whitespace`, `newlines`, `check_merge_conflict`) and `actionlint` when GitHub Actions workflows exist.
+- Include built-in hygiene checks (`trailing_whitespace`, `newlines`, `check_merge_conflict`), and add the `shellcheck` and `actionlint` builtins when the repo has shell scripts / workflows.
+- Run `knip` as a whole-workspace step rather than per file: it needs the full module graph.
 
 ## Package Manager & Runtime Boundaries
 
@@ -73,12 +83,13 @@ Separate **package manager / local tooling** from **production runtime**:
 ## Supply-Chain Defaults
 
 - Commit `mise.lock` alongside `bun.lock` / `pnpm-lock.yaml` / `go.sum`.
-- Pin GitHub Actions by full commit SHA.
 - Mirror the 7-day release-age gate in `.github/dependabot.yml` (if enabled), grouping paired packages that must move together (e.g., `cf` + `@cloudflare/vite-plugin`, `@vitejs/plugin-react` + `oxc-transform-react`).
 
 ## Canonical Configs
 
 - [configs/mise/mise.base.toml](../../configs/mise/mise.base.toml)
 - [configs/mise/hk.base.pkl](../../configs/mise/hk.base.pkl)
+- [configs/git/gitconfig](../../configs/git/gitconfig)
+- [configs/scripts/](../../configs/scripts/)
 - [configs/typescript/bunfig.toml](../../configs/typescript/bunfig.toml)
 - [configs/typescript/pnpm-workspace.yaml](../../configs/typescript/pnpm-workspace.yaml)

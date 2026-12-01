@@ -1,0 +1,11 @@
+# Generated files collapse in review diffs and are updated only through their
+# generator or package manager, never by hand.
+
+# Dependency resolution and integrity files.
+*.lock linguist-generated=true
+bun.lock linguist-generated=true
+pnpm-lock.yaml linguist-generated=true
+go.sum linguist-generated=true
+
+# Generated code; adjust to the project's generators.
+*.gen.ts linguist-generated=true

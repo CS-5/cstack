@@ -9,22 +9,32 @@ Compare an existing repository against current `cstack` standards and produce a 
 
 ## Locating `cstack`
 
-Resolve the real directory containing this `SKILL.md` file: `../../docs/` and `../../configs/` hold the canonical standards and templates. If running without a local checkout, read from the `cstack` GitHub repo via `gh api` without cloning.
+The canonical standards and templates are `docs/` and `configs/` in a local checkout of `CS-5/cstack` (beside `skills/`). If there is no local checkout, read them read-only from `CS-5/cstack` via `gh api` without cloning.
+
+## Inventory the Repo's Tools
+
+Before the checklist, identify the repo's archetype (`web-spa`, `web-static`, `ts-service`, `go-app`, or hybrid monorepo) and inventory what it already uses: package manager, linter, formatter, type checker, git-hook runner, task runner, and agent harnesses.
+
+For each tool, offer **keep** or **replace** (the `cstack` default) with a one-line trade-off, and let the user choose. Example: "Keep npm: no migration, but slower installs. Replace with Bun: faster installs and a native release-age gate, but a lockfile migration."
+
+- **Kept tools:** audit the goal, not the tool, and port `cstack`'s rules into that tool's config where an equivalent exists. Example: with eslint kept, apply the `typescript-eslint` strict configs and eslint equivalents of the oxlint rules. Say plainly when a rule has no equivalent.
+- **Replaced tools:** audit against the `cstack` default and the matching config template.
 
 ## Audit Checklist
 
-Identify the repo's archetype (`web-spa`, `web-static`, `ts-service`, `go-app`, or hybrid monorepo), load only the relevant `cstack` docs/configs, and inspect these areas:
+Load only the relevant `cstack` docs/configs and inspect these areas. Each item is a goal; the `cstack` tool is the default, and equivalents are fine. Task names are not drift.
 
 1. **Tooling & Supply Chain (`docs/standards/tooling.md`)**
-   - `mise.toml` + committed `mise.lock`, `minimum_release_age = "7d"`, `idiomatic_version_file_enable_tools = []`.
-   - Standard task contract (`check`, `fix`, `fmt`, `lint`, `typecheck`, `test`, `dev`, `build`, `hooks:install`).
-   - Package manager 7-day age gate (`bunfig.toml` or `pnpm-workspace.yaml`) with no unapproved exemptions.
-   - `hk.pkl` exists with `fail_fast = false` and explicit `effect` fields on custom steps.
+   - Pinned toolchain with a committed lockfile (cstack default: `mise.toml` + `mise.lock`, `idiomatic_version_file_enable_tools = []`).
+   - Dependency release-age gate with no unapproved exemptions (cstack default: 7d in mise + `bunfig.toml`/`pnpm-workspace.yaml`).
+   - A fast changed-files check and a full gate before handoff, with any names (cstack default: `check` and `verify`; see the task contract in `tooling.md`).
+   - One definition of the check steps that hooks and tasks share, and a run that surfaces every issue (cstack default: `hk.pkl` with `fail_fast = false` and explicit `effect` fields on custom steps).
 
 2. **Linting, Formatting & Type Safety (`docs/standards/linting.md`)**
-   - TypeScript: strict `tsconfig.base.json` flags intact; `tsrs` (or documented Astro TS 6 carve-out); hybrid Oxlint (`@cloudflare/oxlint-config` + `@interfere/landmines` + vendored `anti-slop` gap rules with `UPSTREAM.md`); `--deny-warnings --report-unused-disable-directives`; `@oxlint/plugins` version matches `oxlint`.
-   - Go: `golangci-lint` v2 owning `gofumpt` + `goimports`, `max-same-issues: 0`, `max-issues-per-linter: 0`, strict `nolintlint`, `depguard` modern stdlib rules.
-   - Check for unjustified lint disables, bare type assertions without `// SAFETY:`, or dead code (`knip`).
+   - Strict TypeScript (cstack default: `tsconfig.base.json` flags intact; `tsrs`, or the documented Astro TS 6 carve-out).
+   - Lint warnings fail, and unused disable directives are reported (cstack default: hybrid Oxlint with `@cloudflare/oxlint-config` + `@interfere/landmines` + vendored `anti-slop` gap rules with `UPSTREAM.md`, `--deny-warnings --report-unused-disable-directives`, `@oxlint/plugins` matching `oxlint`).
+   - Go (cstack default: `golangci-lint` v2 owning `gofumpt` + `goimports`, `max-same-issues: 0`, `max-issues-per-linter: 0`, strict `nolintlint`, `depguard` modern stdlib rules).
+   - Unjustified lint disables, bare type assertions without `// SAFETY:`, or dead code (cstack default: `knip`).
 
 3. **Cloudflare & Architecture (`docs/standards/cloudflare.md`, `docs/principles.md`)**
    - `cf` CLI + `cloudflare.config.ts` (flag legacy Wrangler configs if migration makes sense).
@@ -38,14 +48,19 @@ Identify the repo's archetype (`web-spa`, `web-static`, `ts-service`, `go-app`, 
 
 5. **Agent Ergonomics (`docs/standards/agents.md`, `docs/standards/skills.md`)**
    - Single-source `AGENTS.md` with `CLAUDE.md` containing only `@AGENTS.md` (no duplicate instructions).
-   - `.claude/settings.json` (`Stop` hook + safety `deny` rules for deploy/push/remote migrations) and `.codex/hooks.json`.
+   - Agent hook files for the harnesses the repo actually uses (cstack default: `.claude/settings.json` with a `Stop` hook and `.codex/hooks.json`; deny rules and guard hooks are the owner's choice, so note them without expecting them).
    - If the repo uses `apm.yml`, confirm `apm.lock.yaml` is committed and archetype-recommended skills from `docs/standards/skills.md` are considered.
 
 ## Output Format
 
-Report findings grouped by severity:
+Start with a keep/replace table:
+
+| Tool | Repo uses | Choice (keep/replace) | Trade-off |
+| --- | --- | --- | --- |
+
+Then report findings grouped by severity:
 - **High-value fixes** (missing gates, broken boundaries, security/supply-chain gaps, bloated low-signal tests to delete)
-- **Moderate drift** (config/task contract mismatches, outdated vendored `anti-slop` rules)
+- **Moderate drift** (a missing goal from the checklist, outdated vendored `anti-slop` rules)
 - **Acceptable intentional deviations** (note why they should stay)
 
 Ask before making sweeping refactors or deleting tests unless the user explicitly asked you to apply fixes immediately.
