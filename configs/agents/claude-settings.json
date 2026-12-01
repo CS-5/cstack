@@ -23,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "mise x -- hk agent stop-hook --target claude-code --timeout 570",
+            "command": "[ \"${AGENT_STOP_HOOK:-on}\" = off ] || mise -q exec -- hk agent stop-hook --target claude-code --timeout 570",
             "timeout": 600
           }
         ]

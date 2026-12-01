@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$(git rev-parse --show-toplevel)\" && mise x -- hk agent stop-hook --target codex --timeout 570",
+            "command": "[ \"${AGENT_STOP_HOOK:-on}\" = off ] || { cd \"$(git rev-parse --show-toplevel)\" && mise -q exec -- hk agent stop-hook --target codex --timeout 570; }",
             "timeout": 600
           }
         ]

@@ -17,14 +17,14 @@ Projects work seamlessly across **Antigravity**, **Claude Code**, and **Codex** 
 
 ## Universal Verification Hooks (`mise` + `hk`)
 
-Every harness delegates checks to the same `hk.pkl` through `mise x` (because agent hooks execute in a plain shell where `mise` may not be activated):
+Every harness delegates checks to the same `hk.pkl` through `mise -q exec` (agent hooks execute in a plain shell where `mise` may not be activated; `-q` keeps mise notices out of the hook's JSON reply). Run one agent per worktree; a session deliberately sharing a checkout with another agent starts with `AGENT_STOP_HOOK=off`, which skips the hook for that session only:
 
 - **Claude Code (`.claude/settings.json`):**
-  - `Stop` hook runs `mise x -- hk agent stop-hook --target claude-code --timeout 570`.
+  - `Stop` hook runs `[ "${AGENT_STOP_HOOK:-on}" = off ] || mise -q exec -- hk agent stop-hook --target claude-code --timeout 570`.
   - Optional `PostToolUse` (`Edit|Write`) hook on slower stacks (like Astro/ESLint) runs `hk fix` on the edited file.
   - Explicit `permissions.allow` for read-only and local `mise run` tasks. Deny rules and guard hooks (for example against pushes, deploys, or remote migrations) are a personal choice; no default deny list is shipped.
 - **Codex (`.codex/hooks.json`):**
-  - `Stop` hook runs `cd "$(git rev-parse --show-toplevel)" && mise x -- hk agent stop-hook --target codex --timeout 570`.
+  - `Stop` hook runs the same command for `--target codex`, from the repository root.
 - **Antigravity & hosts without repo hooks:**
   - Agents run `mise run fix` and `mise run verify` before handing back work.
 

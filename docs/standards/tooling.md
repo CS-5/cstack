@@ -46,7 +46,7 @@ Additional tasks when applicable: `db:generate`, `db:migrate:local`, `db:migrate
 | CI | `mise run check:all` | Every check step over all files, plus tests |
 | Manual check / autofix | `mise run check` / `mise run fix` | Changed files; fixes come only from `fix`, never from a hook |
 | Pre-handoff | `mise run verify` | Checks over the change since the merge base, plus changed packages' tests |
-| Agent turn-end hook | `mise x -- hk agent stop-hook --target <harness>` | Runs `check` steps with `--safe` over changed files |
+| Agent turn-end hook | `mise -q exec -- hk agent stop-hook --target <harness>` | Runs `check` steps with `--safe` over changed files |
 
 ### `hk.pkl` Rules
 - Set `fail_fast = false` so one run surfaces every issue.
