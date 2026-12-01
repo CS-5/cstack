@@ -13,6 +13,17 @@ Rather than maintaining boilerplate templates that quickly rot, `cstack` documen
 2. **Canonical Config Primitives (`configs/`):** Ready-to-copy executable truth (`oxlint.config.ts`, `tsconfig.base.json`, `.golangci.yml`, `mise.base.toml`, `hk.base.pkl`, agent hook templates, vendored `anti-slop` gap rules, a git workflow config, and agent bootstrap scripts).
 3. **Cross-Agent Skills (`skills/`):** Standard `SKILL.md` workflows usable across Antigravity, Claude Code, and Codex with no custom CLI or npm package.
 
+## Quick Start: Ask Your Agent
+
+Nothing to install or clone. Paste one of these into any coding agent:
+
+- **New project** (applies `cstack`'s defaults):
+  > Set up this folder as a new project with cstack (https://github.com/CS-5/cstack). Read `skills/cstack-init/SKILL.md` from that repo and follow it, fetching the docs and configs it references from the same repo.
+- **Existing repo** (adopts what is already there):
+  > Audit this repo against cstack (https://github.com/CS-5/cstack). Read `skills/cstack-audit/SKILL.md` from that repo and follow it. Ask me what to keep or replace before changing anything.
+- **Git settings** (machine-wide):
+  > Show me the settings in `configs/git/gitconfig` from https://github.com/CS-5/cstack, then add the ones I approve to my `~/.gitconfig`.
+
 ## Quick Index
 
 ### Core & Standards
@@ -63,4 +74,4 @@ Pick whichever workflow fits how you use `cstack`:
   mise run install:skills:community
   ```
 
-To use `cstack` in a new empty folder, invoke `cstack-init` from any agent. To check an existing repo against current standards, invoke `cstack-audit`.
+With the skills installed, invoke `cstack-init` in a new empty folder or `cstack-audit` in an existing repo.
