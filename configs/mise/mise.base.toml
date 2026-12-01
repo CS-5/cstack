@@ -15,11 +15,11 @@ hk = "latest"
 [env]
 _.path = ["{{config_root}}/node_modules/.bin"]
 
-# Optional: detect coding-agent runs so a project can make them safe by default
+# Detect coding-agent runs so a project can make them safe by default
 # (for example, mocked upstreams or disabled live-credential providers). Set
 # AGENT=1 or AGENT=0 in the shell to override, e.g. a human terminal that
 # inherited an IDE agent's marker.
-# AGENT = "{% if env.AGENT is defined %}{{ env.AGENT }}{% elif env.CLAUDECODE or env.CLAUDE_CODE_REMOTE == 'true' or env.CODEX_THREAD_ID or env.COPILOT_CLI or env.AI_AGENT or env.GEMINI_CLI or env.CURSOR_AGENT %}1{% else %}0{% endif %}"
+AGENT = "{% if env.AGENT is defined %}{{ env.AGENT }}{% elif env.CLAUDECODE or env.CLAUDE_CODE_REMOTE == 'true' or env.CODEX_THREAD_ID or env.COPILOT_CLI or env.AI_AGENT or env.GEMINI_CLI or env.CURSOR_AGENT %}1{% else %}0{% endif %}"
 
 [hooks]
 postinstall = "bun install --frozen-lockfile"
