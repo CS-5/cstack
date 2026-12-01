@@ -60,7 +60,7 @@ Start with a keep/replace table:
 
 Then report findings grouped by severity:
 - **High-value fixes** (missing gates, broken boundaries, security/supply-chain gaps, bloated low-signal tests to delete)
-- **Moderate drift** (config/task contract mismatches, outdated vendored `anti-slop` rules)
+- **Moderate drift** (a missing goal from the checklist, outdated vendored `anti-slop` rules)
 - **Acceptable intentional deviations** (note why they should stay)
 
 Ask before making sweeping refactors or deleting tests unless the user explicitly asked you to apply fixes immediately.
