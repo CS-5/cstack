@@ -38,6 +38,8 @@ Rather than maintaining boilerplate templates that quickly rot, `cstack` documen
 - [skills/test-audit/SKILL.md](skills/test-audit/SKILL.md): Authoring gate and audit workflow for the Testing Charter.
 - [skills/deslop/SKILL.md](skills/deslop/SKILL.md): Strip AI slop from the branch's diff against the base branch.
 - [skills/land-cleanup/SKILL.md](skills/land-cleanup/SKILL.md): Remove merged branches and clean worktrees after landing.
+- [skills/stack-rebase/SKILL.md](skills/stack-rebase/SKILL.md): Rebase a stack of dependent branches onto a moved base branch and verify each layer.
+- [skills/status-brief/SKILL.md](skills/status-brief/SKILL.md): Summarize in-flight work and surface the next blocking decision.
 - [skills/review-checkout/SKILL.md](skills/review-checkout/SKILL.md): Move an agent's branch into the main checkout for review.
 - [skills/fix-ci/SKILL.md](skills/fix-ci/SKILL.md): Diagnose and fix failing CI on a PR or branch.
 
