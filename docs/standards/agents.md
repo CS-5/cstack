@@ -10,7 +10,7 @@ Projects work seamlessly across **Antigravity**, **Claude Code**, and **Codex** 
   - What the project is and its key docs (`docs/design.md`, `DESIGN.md`, `CODING_STANDARDS.md`).
   - Setup and exact `mise run` commands.
   - Definition of done (including UI checks when applicable).
-  - Hard "Never" boundaries (deploying, remote migrations, generated files, adding unapproved deps).
+  - Hard "Never" boundaries (hand-editing generated files, adding unapproved deps, bloated tests).
   - Short recipes for adding a module, route, schema change, or behavior.
   - Directory map.
 - Put detailed judgment calls and architectural invariants in `CODING_STANDARDS.md`, and product/system decisions in `docs/design.md` (and `DESIGN.md` for visual systems).

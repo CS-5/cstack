@@ -40,7 +40,6 @@ Under `mise` paranoid trust mode, editing `mise.toml` revokes trust; re-run `mis
 
 ## Never
 
-- Push, deploy, run remote DB migrations, set secrets, or run commands against live Cloudflare or production infrastructure.
 - Hand-edit generated files (migrations, generated route trees, `.cloudflare/types/`, lockfiles); update them only through their generator or package manager.
 - Add a dependency without asking, or bypass the 7-day release-age gate without explicit approval.
 - Write bloated DOM/UI tests, snapshot tests, or mock-mirroring tests (see `CODING_STANDARDS.md`).
