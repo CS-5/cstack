@@ -10,7 +10,7 @@ Rather than maintaining boilerplate templates that quickly rot, `cstack` documen
 ## Architecture (3 Layers)
 
 1. **Specs & Decisions (`docs/`):** Modular documents recording *what* is chosen, *why*, *how it is enforced*, and *when to break the rule*. Agents load only the standards and archetype that apply.
-2. **Canonical Config Primitives (`configs/`):** Ready-to-copy executable truth (`oxlint.config.ts`, `tsconfig.base.json`, `.golangci.yml`, `mise.base.toml`, `hk.base.pkl`, agent hook templates, vendored `anti-slop` gap rules, a git workflow config, CI and Dependabot templates, and agent bootstrap scripts).
+2. **Canonical Config Primitives (`configs/`):** Ready-to-copy executable truth (`oxlint.config.ts`, `tsconfig.base.json`, `.golangci.yml`, `mise.base.toml`, `hk.base.pkl`, agent hook templates, vendored `anti-slop` gap rules, a git workflow config, and agent bootstrap scripts).
 3. **Cross-Agent Skills (`skills/`):** Standard `SKILL.md` workflows usable across Antigravity, Claude Code, and Codex with no custom CLI or npm package.
 
 ## Quick Index

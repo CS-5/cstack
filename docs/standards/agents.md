@@ -41,8 +41,6 @@ Small additions that let an agent start from a fresh checkout and work without c
 - **Check before starting the dev stack.** For multi-process stacks, expose `dev:status`, `dev:logs <process>`, and `dev:restart <process>` tasks (patterns in `mise.base.toml`). Run `dev:status` before `dev`: a second copy collides on ports. Diagnose a failing process from its logs instead of starting another stack.
 - **Stop only what you started.** Leave the developer's running processes alone, and kill by PID rather than by process name.
 
-CI defaults live in [`ci.yml`](../../configs/github/ci.yml) and [`dependabot.yml`](../../configs/github/dependabot.yml).
-
 ## Cross-Agent Skills (`cstack/skills/`)
 
 See [skills.md](skills.md) for the full skill distribution standard and curated community skill catalog.

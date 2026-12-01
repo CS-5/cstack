@@ -84,7 +84,6 @@ Separate **package manager / local tooling** from **production runtime**:
 - [configs/mise/mise.base.toml](../../configs/mise/mise.base.toml)
 - [configs/mise/hk.base.pkl](../../configs/mise/hk.base.pkl)
 - [configs/git/gitconfig](../../configs/git/gitconfig)
-- [configs/github/ci.yml](../../configs/github/ci.yml) and [dependabot.yml](../../configs/github/dependabot.yml)
 - [configs/scripts/](../../configs/scripts/)
 - [configs/typescript/bunfig.toml](../../configs/typescript/bunfig.toml)
 - [configs/typescript/pnpm-workspace.yaml](../../configs/typescript/pnpm-workspace.yaml)
