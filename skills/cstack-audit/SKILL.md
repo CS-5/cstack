@@ -47,7 +47,7 @@ Load only the relevant `cstack` docs/configs and inspect these areas. Each item 
    - Actively recommend **deleting** low-signal or redundant tests, and flag genuine untested high-value zones (auth, permissions, tricky pure logic).
 
 5. **Agent Ergonomics (`docs/standards/agents.md`, `docs/standards/skills.md`)**
-   - For web projects, follow the documented path from a fresh worktree to a useful screen. Check that restarts preserve local edits and any fixture reset targets only that worktree. Check the lazy mise pin if the project offers Agent Browser. Browser automation and UI diff artifacts are optional.
+   - For web projects, follow the documented path from a fresh worktree to a useful screen. Verify that concurrent worktrees can run independently. Check the lazy mise pin if the project offers Agent Browser. Browser automation and UI diff artifacts are optional.
    - Single-source `AGENTS.md` with `CLAUDE.md` containing only `@AGENTS.md` (no duplicate instructions).
    - Agent hook files for the harnesses the repo actually uses (cstack default: `.claude/settings.json` with a `Stop` hook and `.codex/hooks.json`; deny rules and guard hooks are the owner's choice, so note them without expecting them).
    - If the repo uses `apm.yml`, confirm `apm.lock.yaml` is committed and archetype-recommended skills from `docs/standards/skills.md` are considered.

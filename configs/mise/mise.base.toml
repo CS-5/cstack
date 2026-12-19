@@ -37,13 +37,6 @@ description = "Start local development server"
 depends = ["install"]
 run = "bun run dev"
 
-# Stateful apps only. Enable once the script verifies the target is this
-# worktree's local fixture store. Keep reset out of dev dependencies.
-# [tasks."db:reset"]
-# description = "Replace this worktree's demo data with fictional fixtures"
-# depends = ["install"]
-# run = "bun run db:reset"
-
 [tasks.build]
 description = "Production build"
 depends = ["install"]

@@ -63,8 +63,8 @@ Use this archetype for interactive web applications—dashboards, tools, househo
 
 *Local setup and visual inspection are enforced by review.*
 
-- For stateful apps, keep local persistence under a gitignored path in each worktree. Provide [`mise run db:reset`](../standards/tooling.md#standard-task-contract) to load fictional records. Preserve edits across `mise run dev` restarts.
-- For authenticated apps, give reviewers a way to choose a fictional user by role without live credentials. Restrict this to the local dev server with fixture data. Verify that production builds exclude the shortcut.
+- If the app persists local data, isolate it per worktree and preserve edits across restarts. See [optional tooling for local fixtures](../standards/tooling.md#standard-task-contract).
+- For authenticated apps, document how to reach a useful screen without live credentials. If the app offers local sign-in with fictional users, verify that production builds exclude the shortcut.
 - `mise run check` runs `cf workers types`, `tsrs -b`, `oxlint --deny-warnings --report-unused-disable-directives`, `oxfmt --check`, and pure-logic tests.
 - Follow the [browser workflow](../standards/agents.md#browser-verification) at desktop and mobile (390px) widths in light and dark modes. Keep [automated journeys and UI diffs](../standards/testing.md#browser-verification) optional.
 
