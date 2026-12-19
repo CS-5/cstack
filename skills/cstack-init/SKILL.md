@@ -42,6 +42,8 @@ The `cstack` specs and config templates are `docs/` and `configs/` in a local ch
      - Copy `configs/go/.golangci.yml` → `.golangci.yml`, configure `hk.pkl` with `Builtins.golangci_lint_fmt`, `Builtins.golangci_lint`, `Builtins.gomod_tidy`, and `golangci-lint config verify`.
    - Set up agent ergonomics:
      - Tailor `configs/agents/AGENTS.template.md` → `AGENTS.md` and copy `configs/agents/CLAUDE.md` → `CLAUDE.md` (containing only `@AGENTS.md`).
+     - Keep the UI section only for web projects. Give the exact SPA dev or static production preview command. Document any project-specific steps needed to reach a useful screen.
+     - For web projects, offer the optional Agent Browser executable independently of the community skill. If accepted, enable the lazy pin in `mise.toml` with an exact version at least seven days old, run `mise lock agent-browser` and include `mise.lock`. Otherwise omit the CLI example. Leave automated browser journeys and UI diffs opt-in.
      - Create `CODING_STANDARDS.md` naming each rule's enforcer and summarizing the project's boundaries, comment discipline, and Testing Charter.
      - Copy `configs/agents/claude-settings.json` → `.claude/settings.json` and `configs/agents/codex-hooks.json` → `.codex/hooks.json`.
      - Offer the optional agent-ready kit: `configs/scripts/` (`agent-setup.sh`, `agent-doctor.sh`), and `configs/git/gitattributes.example` → `.gitattributes`.

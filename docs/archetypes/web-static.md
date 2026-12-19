@@ -62,5 +62,5 @@ Offer to install these project-scoped skills during `cstack-init` (see [docs/sta
 - `cloudflare/skills`: first-party Cloudflare Workers Static Assets and platform guidance.
 - `pbakaus/impeccable`: design language (`DESIGN.md`), critique, polish, and accessibility audits.
 - `vercel-labs/agent-skills` (`web-design-guidelines`): UI/UX and accessibility checks.
-- `vercel-labs/agent-browser`: native Rust CDP browser CLI when harness-native browser tooling is unavailable.
+- `vercel-labs/agent-browser`: instructions for the optional browser CLI.
 - `GoogleChrome/modern-web-guidance`: modern HTML/CSS/browser APIs and Baseline guidance.

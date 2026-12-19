@@ -43,6 +43,8 @@ The names below are recommended, as shown in [mise.base.toml](../../configs/mise
 
 Additional tasks when applicable: `db:generate`, `db:migrate:local`, `db:migrate:remote`, `deploy`, `vuln` (`govulncheck` for Go), and `dev:status` / `dev:logs` / `dev:restart` for multi-process dev stacks (see [agents.md](agents.md)).
 
+For stateful apps with persistent local fixtures, consider `mise run db:reset` to rebuild a worktree's fictional data on demand. Keep resets separate from normal startup. In review, verify that a reset rejects remote, shared or unknown targets before writing and leaves other worktrees untouched.
+
 ## Check Orchestration & Hooks: `hk`
 
 `hk.pkl` is the single definition of every format, lint, typecheck, and hygiene step. Every entry point runs a slice of it:

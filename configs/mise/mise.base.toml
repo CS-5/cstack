@@ -11,6 +11,8 @@ idiomatic_version_file_enable_tools = []
 [tools]
 bun = "latest"
 hk = "latest"
+# Optional web fallback. Replace the placeholder with an eligible exact version.
+# agent-browser = { version = "<version>", lazy = true, lazy_bins = ["agent-browser"] }
 
 [env]
 _.path = ["{{config_root}}/node_modules/.bin"]

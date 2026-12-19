@@ -32,6 +32,13 @@ Under `mise` paranoid trust mode, editing `mise.toml` revokes trust; re-run `mis
 | `mise run dev` | Start local development server |
 | `mise run build` | Production build |
 
+## Inspect the UI
+
+<!-- Web only. Use the production build preview command for static sites. -->
+
+1. Reuse this worktree's server or start it with `mise run dev`. Open the URL it prints. Use separate ports and browser sessions for concurrent worktrees.
+2. Explore directly with the agent environment's browser tools. If they cannot do the job, use `mise exec -- agent-browser --session <name> open <url>` with a unique session name. Reuse it for `snapshot -i`, `screenshot` and `close`. If the CLI cannot find a browser, run `mise exec -- agent-browser install` once.
+
 ## Done Means
 
 1. `mise run verify` passes (run `mise run fix` first). Agent turn-end hooks run `hk agent stop-hook` on changed files; hosts without repo hooks run `fix` and `verify` themselves. Fix root causes; never loosen a rule or skip a hook.

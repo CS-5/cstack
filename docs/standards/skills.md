@@ -53,7 +53,7 @@ Project `CODING_STANDARDS.md` and `cstack` specs always take precedence over gen
 | Impeccable | `pbakaus/impeccable` | `web-spa`, `web-static` | Deliberate frontend design vocabulary, `DESIGN.md` workflows, critique, polish, and accessibility audits |
 | Vercel React & Web Skills | `vercel-labs/agent-skills` | `web-spa` (`react-best-practices`, `web-design-guidelines`), `web-static` (`web-design-guidelines`) | React performance patterns and UI/UX review guidelines (skip Next.js/SSR rules) |
 | Modern Web Guidance | `GoogleChrome/modern-web-guidance` | `web-spa`, `web-static` | Modern HTML/CSS/browser APIs (`<dialog>`, Popover, Anchor Positioning, Container Queries, View Transitions, Baseline) |
-| Agent Browser | `vercel-labs/agent-browser` | `web-spa`, `web-static` | Native Rust CDP browser CLI for visual inspection when harness-native browser tooling is unavailable |
+| Agent Browser | `vercel-labs/agent-browser` | `web-spa`, `web-static` | Instructions for the [optional browser CLI](agents.md#browser-verification). Pin the executable separately with mise. |
 
 ### Go Archetype (`go-app`)
 
