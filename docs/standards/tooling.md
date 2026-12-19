@@ -37,9 +37,12 @@ The names below are recommended, as shown in [mise.base.toml](../../configs/mise
 | `mise run lint` / `lint:fix` | Run linter (warnings fail) / apply safe lint autofixes |
 | `mise run typecheck` | Type-check all tsconfig projects (and regenerate platform types if applicable) |
 | `mise run test` | Run the project's test suite |
-| `mise run dev` | Start local development server |
+| `mise run dev` | Start the local development server and preserve existing local data |
+| `mise run db:reset` (when applicable) | Rebuild only this worktree's local fixture store with fictional data |
 | `mise run build` | Production build |
 | `mise run hooks:install` | Install git hooks via `hk install --mise` |
+
+For stateful apps, use `db:reset` on a fresh worktree or when deliberately discarding demo edits. The reset implementation must reject remote, shared or unknown targets before writing. Review the target guard and verify that a second worktree keeps its edits after a reset.
 
 Additional tasks when applicable: `db:generate`, `db:migrate:local`, `db:migrate:remote`, `deploy`, `vuln` (`govulncheck` for Go), and `dev:status` / `dev:logs` / `dev:restart` for multi-process dev stacks (see [agents.md](agents.md)).
 

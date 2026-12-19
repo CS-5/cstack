@@ -11,6 +11,8 @@ idiomatic_version_file_enable_tools = []
 [tools]
 bun = "latest"
 hk = "latest"
+# Optional web fallback. Replace the placeholder with an eligible exact version.
+# agent-browser = { version = "<version>", lazy = true, lazy_bins = ["agent-browser"] }
 
 [env]
 _.path = ["{{config_root}}/node_modules/.bin"]
@@ -34,6 +36,13 @@ outputs = ["node_modules/.bun"]
 description = "Start local development server"
 depends = ["install"]
 run = "bun run dev"
+
+# Stateful apps only. Enable once the script verifies the target is this
+# worktree's local fixture store. Keep reset out of dev dependencies.
+# [tasks."db:reset"]
+# description = "Replace this worktree's demo data with fictional fixtures"
+# depends = ["install"]
+# run = "bun run db:reset"
 
 [tasks.build]
 description = "Production build"

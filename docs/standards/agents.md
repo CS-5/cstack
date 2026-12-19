@@ -66,9 +66,11 @@ Fast-moving libraries (such as TanStack Router, TanStack DB, and MCP SDKs) ship 
 
 ## Browser Verification
 
-When an agent needs to inspect or interact with a running web app:
+*Enforced by project instructions and review.*
+
+Document how to reach a useful screen from a fresh worktree in `AGENTS.md`. Include the server command, any fictional data setup and the local sign-in path when applicable. Reuse a server only after confirming it belongs to this worktree. Give concurrent worktrees separate ports, local stores and browser sessions. Open the URL the server prints.
 
 1. **Use harness-native browser tools first** when the active environment provides them (e.g., a shared preview panel).
-2. **Use `vercel-labs/agent-browser`** (native Rust CDP CLI, pinned in `mise.toml` when used) when harness tooling is unavailable or does not fit (such as terminal-only agents or scripted screenshot checks).
+2. **Use [Agent Browser](https://github.com/vercel-labs/agent-browser)** when those tools are unavailable or unsuitable. Projects that offer the fallback pin the executable in `mise.toml` for installation on first use. The community skill supplies instructions separately.
 
-Skip Playwright CLI/MCP and Chrome DevTools MCP.
+Explore a design or reproduce a UI bug directly, without writing a one-off script. Skip Playwright CLI/MCP and Chrome DevTools MCP for interactive inspection. See [browser verification](testing.md#browser-verification) for repeatable automation.

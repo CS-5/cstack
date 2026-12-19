@@ -26,7 +26,13 @@ Tests must prove their value. Static types (`tsrs`/`go build`), strict linting (
 - **Mock-mirroring tests** that stub a dependency only to assert it was called with expected arguments.
 - **Glue tests** covering framework wiring or trivial pass-through wrappers.
 
-*Carve-out:* Only add an automated end-to-end/browser smoke test when explicitly requested for a high-stakes critical path; manual/agent-browser verification against the running build is the default.
+### Browser Verification
+
+*Enforced by review.*
+
+- **Interactive inspection** is the default. Follow the [browser workflow](agents.md#browser-verification) to try changes in the running app. A new screen needs no predefined scenario.
+- **Automated journeys** are reserved for explicitly requested, high-stakes flows. Use a browser test runner such as Playwright Test with isolated fixtures and assert the outcome a user depends on. For example, verify that a submitted order survives a reload.
+- **Visual review artifacts** are optional. Projects can use Playwright to capture the same route, data, role, viewport and theme on both revisions. Show differences for human review and keep pixel changes out of pass/fail criteria.
 
 ## 3. Mechanical Anti-Bloat Enforcement
 

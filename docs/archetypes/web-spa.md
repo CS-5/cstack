@@ -61,8 +61,12 @@ Use this archetype for interactive web applications—dashboards, tools, househo
 
 ## Verification & UI Checks
 
+*Local setup and visual inspection are enforced by review.*
+
+- For stateful apps, keep local persistence under a gitignored path in each worktree. Provide [`mise run db:reset`](../standards/tooling.md#standard-task-contract) to load fictional records. Preserve edits across `mise run dev` restarts.
+- For authenticated apps, give reviewers a way to choose a fictional user by role without live credentials. Restrict this to the local dev server with fixture data. Verify that production builds exclude the shortcut.
 - `mise run check` runs `cf workers types`, `tsrs -b`, `oxlint --deny-warnings --report-unused-disable-directives`, `oxfmt --check`, and pure-logic tests.
-- Visually inspect UI changes in the running app at desktop and mobile (390px) widths, in both light and dark modes, using harness-native browser tools first or `agent-browser` when harness tooling does not apply. Do not add jsdom or component-interaction tests.
+- Follow the [browser workflow](../standards/agents.md#browser-verification) at desktop and mobile (390px) widths in light and dark modes. Keep [automated journeys and UI diffs](../standards/testing.md#browser-verification) optional.
 
 ## Recommended Community Skills
 
@@ -71,6 +75,6 @@ Offer to install these project-scoped skills during `cstack-init` (see [docs/sta
 - `cloudflare/skills`: first-party Workers, D1, Durable Objects, R2, Queues, and Agents SDK guidance.
 - `pbakaus/impeccable`: design language (`DESIGN.md`), critique, polish, and accessibility audits.
 - `vercel-labs/agent-skills`: React best practices and web design guidelines (ignoring Next.js/SSR rules and manual memoization).
-- `vercel-labs/agent-browser`: native Rust CDP browser CLI when harness-native browser tooling is unavailable.
+- `vercel-labs/agent-browser`: instructions for the optional browser CLI.
 - `GoogleChrome/modern-web-guidance`: modern HTML/CSS/browser APIs and Baseline guidance.
 - Package-bundled TanStack skills under `node_modules/@tanstack/*/skills` (documented in `AGENTS.md`).
